@@ -1,0 +1,20 @@
+{
+  "note": "Synthetic example only. Token and transaction labels are placeholders.",
+  "order": {
+    "uid": "demo-order", "status": "fulfilled",
+    "buyToken": "token-A", "sellToken": "token-B",
+    "executedBuyAmount": "100", "executedSellAmount": "250"
+  },
+  "trades": [
+    {
+      "orderUid": "demo-order", "txHash": "demo-tx", "logIndex": 1,
+      "buyToken": "token-A", "sellToken": "token-B",
+      "buyAmount": "40", "sellAmount": "100"
+    },
+    {
+      "orderUid": "demo-order", "txHash": "demo-tx", "logIndex": 2,
+      "buyToken": "token-A", "sellToken": "token-B",
+      "buyAmount": "60", "sellAmount": "150"
+    }
+  ]
+}
