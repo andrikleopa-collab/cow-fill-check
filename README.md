@@ -33,5 +33,3 @@ not find orders that the API reports but the chain lacks entirely.
   from the API shows up only if the order totals disagree.
 - No check for block finality, prices or why an order failed to fill.
 
-## AI use
-Built with help from Claude, starting from a guided mini-project.
