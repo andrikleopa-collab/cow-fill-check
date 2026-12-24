@@ -19,7 +19,13 @@ Python 3.9 or newer, no packages to install.
 Exit codes: 0 match, 1 could not check, 2 needs review.
 
 ## Results
-Not yet run on live data.
+On 24 December 2026 I checked 5 recent Ethereum mainnet orders, sampled
+from on-chain Trade events. All 5 were fulfilled with one fill each. Order
+totals matched the API fills, and the API fills matched the on-chain events.
+
+This is a small sample. It did not cover partially filled or multi-fill
+orders, and because the orders were picked from on-chain events, it could
+not find orders that the API reports but the chain lacks entirely.
 
 ## Limits
 - Ethereum mainnet only, and it trusts a single RPC node.
