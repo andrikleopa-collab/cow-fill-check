@@ -1,4 +1,8 @@
 import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
@@ -42,3 +46,13 @@ class TestReconciliation(unittest.TestCase):
         order, fills = public_order(uid)
         self.assertEqual(len(fills), 101)
         self.assertIn("offset=100", read.call_args.args[0])
+
+    def test_review_result_exits_with_code_2(self):
+        self.order["executedBuyAmount"] = "99"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, "bad.json")
+            path.write_text(json.dumps({"order": self.order, "trades": self.fills}))
+            run = subprocess.run(
+                [sys.executable, str(EXAMPLE.with_name("check.py")), "--file", str(path)],
+                capture_output=True)
+        self.assertEqual(run.returncode, 2)

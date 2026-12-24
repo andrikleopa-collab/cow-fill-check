@@ -102,6 +102,9 @@ if __name__ == "__main__":
             order, fills = data["order"], data["trades"]
             print("Local snapshot:", args.file.name)
         print("Order status:", order["status"])
-        print(reconcile(order, fills))
+        result = reconcile(order, fills)
+        print(result)
+        if result.startswith("REVIEW"):
+            raise SystemExit(2)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         parser.exit(1, f"Could not complete check: {error}\n")
