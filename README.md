@@ -27,6 +27,15 @@ This is a small sample. It did not cover partially filled or multi-fill
 orders, and because the orders were picked from on-chain events, it could
 not find orders that the API reports but the chain lacks entirely.
 
+## Automated tests
+GitHub Actions runs the tests on every push and pull request, both
+directly and inside a Docker container with networking turned off.
+
+To run them in Docker yourself:
+
+    docker build -t cow-fill-check .
+    docker run --rm --network none cow-fill-check
+
 ## Limits
 - Ethereum mainnet only, and it trusts a single RPC node.
 - It only reads transactions the API lists, so a whole transaction missing
