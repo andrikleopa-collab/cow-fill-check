@@ -16,6 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover -v
+      - run: bash test_run_checks.sh
 
   docker:
     runs-on: ubuntu-latest
