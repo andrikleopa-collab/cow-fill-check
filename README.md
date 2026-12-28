@@ -27,6 +27,13 @@ This is a small sample. It did not cover partially filled or multi-fill
 orders, and because the orders were picked from on-chain events, it could
 not find orders that the API reports but the chain lacks entirely.
 
+
+## Limits
+- Ethereum mainnet only, and it trusts a single RPC node.
+- It only reads transactions the API lists, so a whole transaction missing
+  from the API shows up only if the order totals disagree.
+- No check for block finality, prices or why an order failed to fill.
+
 ## Automated tests
 GitHub Actions runs the tests on every push and pull request, both
 directly and inside a Docker container with networking turned off.
@@ -36,11 +43,15 @@ To run them in Docker yourself:
     docker build -t cow-fill-check .
     docker run --rm --network none cow-fill-check
 
-## Limits
-- Ethereum mainnet only, and it trusts a single RPC node.
-- It only reads transactions the API lists, so a whole transaction missing
-  from the API shows up only if the order totals disagree.
-- No check for block finality, prices or why an order failed to fill.
+## Running checks in one go
+`run_checks.sh` checks every order listed in `uids.txt` and writes a dated
+log to `logs/`. It uses a lock to stop overlapping runs and deletes logs
+older than 14 days.
+
+    ./run_checks.sh
+
+Exit codes: 0 match, 1 could not check, 2 needs review.
+Test it offline with `./test_run_checks.sh`.
 
 ## AI use
 Built with help from Claude, starting from a guided mini-project.
